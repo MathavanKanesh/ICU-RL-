@@ -44,7 +44,7 @@ The following must remain unchanged:
 - Reward structure
 - State and action representations
 
-Every experiment must start with a fresh Q-table and the configured initial epsilon. Never load a Q-table from a previous experiment.
+Every experiment must start with a new Q-table and the configured initial epsilon. Never load a Q-table from a previous experiment.
 
 ## EVALUATION
 
@@ -55,7 +55,7 @@ After training, evaluate the learned policy using a greedy strategy.
 - Use evaluation average reward as the primary optimization metric.
 - Use the same evaluation methodology for every experiment.
 
-The environment provides a terminal reward of +1 for survival and 0 for death. Therefore, average reward corresponds to the simulated survival proportion.
+The environment provides a  reward of +1 for survival and 0 for death. Therefore, average reward corresponds to the simulated survival proportion.
 
 ## EXPERIMENT RULES
 
@@ -74,7 +74,7 @@ The environment provides a terminal reward of +1 for survival and 0 for death. T
 
 ## RESULTS TRACKING
 
-Maintain a `results.csv` file containing:
+In README.md keep track of: 
 
 - Experiment number
 - Learning rate
@@ -115,24 +115,12 @@ Results from this simulator must not be interpreted as evidence of improved outc
 - Use multiple independent training seeds when validating promising configurations.
 - Record the random seeds used for each experiment.
 
-## EXPERIMENT ID AND FILE MANAGEMENT
-
-- Every experiment must have a unique experiment ID.
-- Experiment IDs must be assigned automatically or incremented for every run.
-- Never overwrite a previous experiment's Q-table.
-- Save the best-performing Q-table and its corresponding hyperparameters.
-- Preserve all previous experiment results.
-
-## STATISTICAL VALIDATION
-
-- A single high evaluation score does not establish that a configuration is better.
-- Re-run promising configurations using multiple independent training seeds.
 
 ## EXPERIMENT EXECUTION
 
 For every experiment:
 
-1. Modify the permitted hyperparameters in train-evaluate.py.
+1. Modify the permitted hyperparameters in Hyperparameter-tuning.py.
 2. Set `training = True`.
 3. Execute train-evaluate.py to train a fresh Q-table.
 4. Save the resulting Q-table.
@@ -140,6 +128,5 @@ For every experiment:
 6. Execute train-evaluate.py again to evaluate the newly trained Q-table.
 7. Record the evaluation results in results.csv.
 8. Preserve the Q-table and hyperparameters for the experiment.
-
 Do not evaluate a Q-table from a previous experiment.
 Do not skip either the training or evaluation stage.
