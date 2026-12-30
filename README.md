@@ -19,7 +19,7 @@ Each cell: The agent's estimated value of taking that action in that state
 
 
 Epsilon-greedy action selection: 
-Exploitation --> Maxvalue(Greedy)
+Exploitation --> Maxvalue (Greedy)
 Exploration --> Random action selection 
 Epsilon --> Probability that determines how often the agent explores 
 --> Gradually decrease epsilon 
@@ -27,5 +27,7 @@ Epsilon --> Probability that determines how often the agent explores
 
 
 Results: 
-Initial experiment: 1000 episodes
-Random Baseline: 
+10000 episodes
+Hyperparameters: Learning rate 0.01, Discount factor 1.0, initial epsilon 1.0, epsilon decay 0.995, Minimum epsilon 0.05
+Random Baseline --> Mean Average Reward: 0.78306
+Q-Learning --> Mean Average Reward: 0.79620
