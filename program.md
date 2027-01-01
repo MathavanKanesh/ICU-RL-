@@ -2,34 +2,33 @@
 
 ## OBJECTIVE
 
-Optimize the hyperparameters of the tabular Q learning agent in "train-evaluate.py" to maximize evaluation average reward in the "Sepsis/ICU-Sepsis-v2" environment.
+Optimize the hyperparameters of the tabular Q learning agent in "Hyperparameter-tuning.py" to maximize evaluation average reward in the "Sepsis/ICU-Sepsis-v2" environment.
 
 The goal: Identify hyperparameter configuration that gives strongest and most consistent evaluation performance.
 
 ## HYPERPARAMETERS TO OPTIMIZE
 
-The agent may modify only the following five hyperparameters:
+Modify only the following five hyperparameters:
 
 1. `learning_rate`
 2. `discount_factor`
-3. `epsilon` (initial exploration probability)
+3. `initial_epsilon` 
 4. `epsilon_decay`
 5. `min_epsilon`
 
-### Search Ranges
+### Value Ranges
 
- 0.001< Learning rate <   0.1 
- 0.90 < Discount factor <1.0 
- 0.5 < Initial epsilon <1.0
- 0.9< Epsilon decay < 0.9999 
- 0.01 < Minimum epsilon < 0.1 
+- Learning rate: 0.001–0.1
+- Discount factor: 0.90–1.0
+- Initial epsilon: 0.5–1.0
+- Epsilon decay: 0.90–0.9999
+- Minimum epsilon: 0.01–0.1
 
 Constraints:
 - Initial epsilon must be greater than or equal to minimum epsilon.
 - Epsilon decay must be greater than 0 and less than or equal to 1.
 - All hyperparameters must remain within their specified ranges.
 
-## FIXED EXPERIMENT CONFIGURATION
 
 The following must remain unchanged:
 
@@ -44,23 +43,23 @@ The following must remain unchanged:
 - Reward structure
 - State and action representations
 
-Every experiment must start with a new Q-table and the configured initial epsilon. Never load a Q-table from a previous experiment.
+Every experiment must start with a new Q table and the configured initial epsilon --> Never load a Q table from a previous experiment.
 
 ## EVALUATION
 
 After training, evaluate the learned policy using a greedy strategy.
 
-- Select the highest-valued admissible action.
-- Do not update the Q-table during evaluation.
+- Select the highest valued admissible action.
+- Do not update the Q table during evaluation.
 - Use evaluation average reward as the primary optimization metric.
 - Use the same evaluation methodology for every experiment.
 
-The environment provides a  reward of +1 for survival and 0 for death. Therefore, average reward corresponds to the simulated survival proportion.
+The environment provides a reward of +1 for survival and 0 for death. Therefore, average reward = simulated survival proportion.
 
-## EXPERIMENT RULES
+## RULES
 
 1. Modify only the five permitted hyperparameters.
-2. Do not modify the Q-learning update equation.
+2. Do not modify the Q learning update equation.
 3. Do not modify the epsilon-greedy action-selection function.
 4. Do not modify the environment or reward structure.
 5. Do not change training or evaluation episode budgets.
@@ -72,9 +71,8 @@ The environment provides a  reward of +1 for survival and 0 for death. Therefore
 11. Do not select configurations based on training reward alone.
 12. Do not modify code simply to produce a higher evaluation score.
 
-## RESULTS TRACKING
 
-In README.md keep track of: 
+Maintain a `results.csv` file containing:
 
 - Experiment number
 - Learning rate
@@ -86,7 +84,10 @@ In README.md keep track of:
 - Evaluation average reward
 - Evaluation survival rate
 
-Preserve the hyperparameter configuration and Q-table associated with the best experiment.
+- Every experiment must have a unique experiment ID --> Experiment IDs must be assigned incrementally for every run.
+- Save the best performing Q table and its corresponding hyperparameters.
+- Keep all previous experiment results.
+
 
 ## OPTIMIZATION STRATEGY
 
@@ -100,11 +101,9 @@ Preserve the hyperparameter configuration and Q-table associated with the best e
 
 ## FINAL OBJECTIVE
 
-Identify a well-performing and reproducible tabular Q-learning configuration for the ICU-Sepsis-v2 simulation.
+Identify a well performing and reproducible tabular Q-learning configuration for the ICU-Sepsis-v2 simulation.
 
-Compare the final configuration against the random admissible-action baseline.
-
-Results from this simulator must not be interpreted as evidence of improved outcomes for real ICU patients.
+Compare the final configuration against the random admissible action baseline.
 
 
 ## REPRODUCIBILITY
@@ -116,17 +115,7 @@ Results from this simulator must not be interpreted as evidence of improved outc
 - Record the random seeds used for each experiment.
 
 
-## EXPERIMENT EXECUTION
 
-For every experiment:
 
-1. Modify the permitted hyperparameters in Hyperparameter-tuning.py.
-2. Set `training = True`.
-3. Execute train-evaluate.py to train a fresh Q-table.
-4. Save the resulting Q-table.
-5. Set `training = False`.
-6. Execute train-evaluate.py again to evaluate the newly trained Q-table.
-7. Record the evaluation results in results.csv.
-8. Preserve the Q-table and hyperparameters for the experiment.
-Do not evaluate a Q-table from a previous experiment.
-Do not skip either the training or evaluation stage.
+
+
