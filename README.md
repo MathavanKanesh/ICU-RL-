@@ -27,7 +27,11 @@ Epsilon --> Probability that determines how often the agent explores
 
 
 Results: 
-10000 episodes
 Hyperparameters: Learning rate 0.01, Discount factor 1.0, initial epsilon 1.0, epsilon decay 0.995, Minimum epsilon 0.05
+For 5 trials of 10000 episodes
+
 Random Baseline --> Mean Average Reward: 0.78306
 Q-Learning --> Mean Average Reward: 0.79620
+
+Hyperparameter tuning via AI agent: 
+Results based on guidelines provided in program.md: 
